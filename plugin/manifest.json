@@ -1,0 +1,64 @@
+{
+  "manifest_version": 3,
+  "name": "智能推荐",
+  "version": "0.4.0",
+  "description": "基于本地听歌画像的智能推荐：首页新增每日 20 首推荐区块，全部在本地计算。",
+  "author": {
+    "name": "moekoe-smart-recommend"
+  },
+  "plugin_id": "moekoe-smart-recommend",
+  "moekoe": true,
+  "minversion": "1.7.2",
+  "permissions": [
+    "storage"
+  ],
+  "moekoe_permissions": [
+    "moekoe:nativeHost"
+  ],
+  "icons": {
+    "128": "icon128.png"
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://127.0.0.1/*",
+        "http://localhost:*/*",
+        "file:///*/app.asar/dist/index.html*",
+        "file:///*/resources/app.asar/dist/index.html*"
+      ],
+      "js": [
+        "content-main.js"
+      ],
+      "world": "MAIN",
+      "run_at": "document_start"
+    },
+    {
+      "matches": [
+        "http://127.0.0.1/*",
+        "http://localhost:*/*",
+        "file:///*/app.asar/dist/index.html*",
+        "file:///*/resources/app.asar/dist/index.html*"
+      ],
+      "js": [
+        "content-isolated.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "moekoe_native_hosts": [
+    {
+      "id": "engine",
+      "auto_start": true,
+      "bridge": "bridge.html",
+      "platforms": {
+        "linux": {
+          "path": "nativehost/run-host.sh",
+          "args": []
+        }
+      }
+    }
+  ]
+}

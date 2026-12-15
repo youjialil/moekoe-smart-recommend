@@ -1,0 +1,119 @@
+{
+  "model": "Xenova/clap-htsat-unfused",
+  "model_version": "audio_model_fp32_v1",
+  "model_path": "/home/youjiali/.local/share/moekoe-smart-recommend/models/clap-htsat-unfused/audio_model.onnx",
+  "provider": "CUDA",
+  "per_group_requested": 40,
+  "groups": [
+    {
+      "key": "华语流行",
+      "gid": "collection_3_1650669699_27_0",
+      "title": "华语流行：乐坛神仙打架巅峰十年",
+      "tracks": 40
+    },
+    {
+      "key": "电子",
+      "gid": "collection_3_2219522463_12_0",
+      "title": "大多电子音乐/亚文化",
+      "tracks": 40
+    },
+    {
+      "key": "民谣",
+      "gid": "collection_3_520032980_9_0",
+      "title": "民谣酒馆：故事填饱岁月漫长",
+      "tracks": 40
+    },
+    {
+      "key": "摇滚",
+      "gid": "collection_3_1002717860_24_0",
+      "title": "中国摇滚40年：记录着每一代人的青春与热血",
+      "tracks": 40
+    },
+    {
+      "key": "说唱",
+      "gid": "collection_1_355034155_546054_0",
+      "title": "中文说唱｜感受rap火力全开的魅力",
+      "tracks": 40
+    }
+  ],
+  "embedded_n": 200,
+  "embed_elapsed_s": 148.3,
+  "dim": 512,
+  "raw": {
+    "n": 200,
+    "within_mean": 0.801,
+    "cross_mean": 0.7281,
+    "delta": 0.073,
+    "loo_1nn_acc": 0.6,
+    "silhouette_cosine": 0.0545,
+    "neighborhood_purity_10": 0.523,
+    "per_group": {
+      "华语流行": {
+        "n": 40,
+        "within": 0.8448,
+        "cross": 0.7667
+      },
+      "摇滚": {
+        "n": 40,
+        "within": 0.8053,
+        "cross": 0.7094
+      },
+      "民谣": {
+        "n": 40,
+        "within": 0.7572,
+        "cross": 0.7152
+      },
+      "电子": {
+        "n": 40,
+        "within": 0.7789,
+        "cross": 0.7007
+      },
+      "说唱": {
+        "n": 40,
+        "within": 0.8189,
+        "cross": 0.7484
+      }
+    }
+  },
+  "centered": {
+    "n": 200,
+    "within_mean": 0.2126,
+    "cross_mean": -0.0537,
+    "delta": 0.2663,
+    "loo_1nn_acc": 0.59,
+    "silhouette_cosine": 0.0848,
+    "neighborhood_purity_10": 0.563,
+    "per_group": {
+      "华语流行": {
+        "n": 40,
+        "within": 0.1514,
+        "cross": -0.0176
+      },
+      "摇滚": {
+        "n": 40,
+        "within": 0.2987,
+        "cross": -0.0901
+      },
+      "民谣": {
+        "n": 40,
+        "within": 0.154,
+        "cross": -0.0448
+      },
+      "电子": {
+        "n": 40,
+        "within": 0.2798,
+        "cross": -0.0791
+      },
+      "说唱": {
+        "n": 40,
+        "within": 0.179,
+        "cross": -0.037
+      }
+    }
+  },
+  "gate": {
+    "threshold_delta": 0.1,
+    "passed": true,
+    "note": "centered delta >= 0.1 passes M2 gate; otherwise upgrade audio tower to MERT"
+  }
+}

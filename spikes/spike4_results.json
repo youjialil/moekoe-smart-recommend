@@ -1,0 +1,41 @@
+{
+  "primary": {
+    "route": "#/share/?hash=<hash>",
+    "result": "fail",
+    "reason": "Home.vue handleShareRoute returns early when window.electron is truthy (desktop app); runtime confirmed 'electron' in window == true",
+    "observed": {
+      "location.hash": "#/share/?hash=224E437E94CE4BF8EC4FFDC401DBA60A",
+      "hasAudioDomElement": false,
+      "current_song_unchanged": true
+    }
+  },
+  "fallback": {
+    "api": "PlayerControl.exposed.addSongToQueue(hash, name, img, author)",
+    "result": "pass",
+    "requires_user_gesture": true,
+    "without_gesture": {
+      "playing": false
+    },
+    "with_gesture": {
+      "playing": true,
+      "sink_inputs": 1,
+      "current_song": "蓝莲花",
+      "playing_seconds_verified": 6,
+      "pause_works": true
+    },
+    "exposed_keys": [
+      "playing",
+      "pause",
+      "addSongToQueue",
+      "addLocalMusicToQueue",
+      "addLocalPlaylistToQueue",
+      "getPlaylistAllSongs",
+      "addPlaylistToQueue",
+      "addToNext",
+      "addCloudMusicToQueue",
+      "addCloudPlaylistToQueue",
+      "currentSong"
+    ],
+    "mediaSession_playbackState": "none (app does not update it; not usable as a signal)"
+  }
+}

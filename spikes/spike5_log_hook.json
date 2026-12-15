@@ -1,0 +1,19 @@
+{
+  "hook": "document_start MAIN-world patch of HTMLMediaElement.prototype.play/pause + wrapper around window.Audio",
+  "result": "pass",
+  "captured_events": [
+    "play()",
+    "waiting",
+    "playing",
+    "pause()",
+    "pause"
+  ],
+  "captured_fields": [
+    "src",
+    "currentTime",
+    "duration",
+    "paused",
+    "timestamp"
+  ],
+  "note": "Audio element is created detached via new Audio() in AudioController.js, so prototype hooking is required; mediaSession.playbackState is not maintained by the app"
+}
